@@ -1,0 +1,310 @@
+/* GLOBAL */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    line-height: 1.6;
+}
+
+/* NAV */
+nav {
+    background: black;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #ff4d4d;
+}
+
+.menu a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.menu a:hover, .menu a.active {
+    color: #ff4d4d;
+}
+
+/* HERO SECTION */
+.hero-interactive {
+    position: relative;
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url("https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1920") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.glow-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 35px;
+    background: #ff3c00;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255, 60, 0, 0.4);
+}
+
+.glow-button:hover {
+    background: #ff1f00;
+    box-shadow: 0 0 25px rgba(255, 60, 0, 0.7);
+    transform: translateY(-2px);
+}
+
+/* FEATURES SECTION (From your index.html) */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-box {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    border-bottom: 3px solid transparent;
+    transition: 0.3s;
+}
+
+.feature-box:hover {
+    border-bottom: 3px solid #ff4d4d;
+    transform: translateY(-5px);
+}
+
+/* SHOP / PRODUCT GRID */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: contain; /* Prevents the exhaust from looking stretched */
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.badge {
+    background: #ff4d4d;
+    color: white;
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* CART LOGIC (Keep this if you are using the checkbox hack) */
+.cart-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+#cart-toggle:checked ~ .cart-overlay {
+    display: flex;
+}
+
+.cart-modal {
+    background: #1a1a1a;
+    padding: 40px;
+    border: 1px solid #333;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 15px;
+    position: relative;
+}
+/* CONTACT SECTION */
+.contact-section {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 40px;
+    background: #1a1a1a;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+
+/* INTERACTIVE INPUT GROUPS */
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 2px solid #333;
+    border-radius: 5px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.4s;
+}
+
+.input-group textarea {
+    height: 120px;
+    resize: none;
+}
+
+/* Floating Label Logic */
+.input-group label {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.input-group textarea ~ label {
+    top: 20px;
+}
+
+/* The Magic: When input is focused or has text */
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #ff4d4d;
+    box-shadow: 0 0 10px rgba(255, 77, 77, 0.3);
+}
+
+.input-group input:focus ~ label,
+.input-group input:valid ~ label,
+.input-group textarea:focus ~ label,
+.input-group textarea:valid ~ label {
+    top: -12px;
+    left: 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #ff4d4d;
+    background: #1a1a1a;
+    padding: 0 5px;
+}
+
+/* BUTTON INTERACTION */
+.contact-form .glow-button {
+    width: 100%;
+    border: none;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+/* Constrain images within the features or main container */
+.container img {
+    max-width: 100%;    /* Prevents it from being wider than the screen */
+    height: auto;       /* Maintains aspect ratio */
+    display: block;
+    margin: 20px auto;  /* Centers it and adds some breathing room */
+    border-radius: 10px; /* Optional: matches your card style */
+}
+
+/* If that image is inside a feature-box */
+.feature-box img {
+    max-height: 300px;  /* Limits the vertical size */
+    object-fit: contain;
+}
+/* Search Bar Styling */
+.search-container {
+    position: relative;
+    margin-left: 20px;
+}
+
+#shopSearch {
+    background: #222;
+    border: 1px solid #444;
+    color: white;
+    padding: 8px 35px 8px 15px;
+    border-radius: 20px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#shopSearch:focus {
+    border-color: #ff4d4d;
+    box-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
+    width: 250px; /* Expands when you click it */
+}
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+/* Add a "Pulsing" effect to your Badges */
+.badge {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Subtle border glow for your cards */
+.card:hover {
+    border: 1px solid #ff4d4d;
+    box-shadow: 0 0 20px rgba(255, 77, 77, 0.2);
+}
